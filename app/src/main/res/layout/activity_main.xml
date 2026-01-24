@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="30dp"
+        android:paddingTop="40dp">
+
+        <EditText android:id="@+id/etItem" android:hint="ITEM" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etNumeroEquipo" android:hint="N° Equipo" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etComponente" android:hint="Componentes / Accesorios / Consumibles" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etSustento" android:hint="Sustento" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etCantidad" android:hint="Cantidad" android:inputType="number" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etMarca" android:hint="Marca" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etModelo" android:hint="Modelo" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etSerie" android:hint="Serie" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etAnio" android:hint="Año Fabricación" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etProcedencia" android:hint="Procedencia" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etLote" android:hint="Lote" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etAmbiente" android:hint="Ambiente" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etPrecio" android:hint="Precio" android:inputType="numberDecimal" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etObsEquipo" android:hint="Observación Equipo" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etObsFftt" android:hint="Observación FFTT" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnAgregar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agregar registro" />
+
+        <Button
+            android:id="@+id/btnExportar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Exportar CSV" />
+
+    </LinearLayout>
+</ScrollView>
