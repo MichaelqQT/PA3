@@ -2,23 +2,30 @@ package com.mfqt.mapeoequipos;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.*;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.mfqt.mapeoequipos.data.RegistroRepository;
 import com.mfqt.mapeoequipos.domain.CsvExporter;
 import com.mfqt.mapeoequipos.domain.Registro;
+import com.mfqt.mapeoequipos.domain.Validator;
+import com.mfqt.mapeoequipos.ui.RegistroListActivity;
 
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    RegistroRepository repo = new RegistroRepository();
+    RegistroRepository repo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        repo = RegistroRepository.getInstance(getApplicationContext());
 
         EditText etItem = findViewById(R.id.etItem);
         EditText etNumeroEquipo = findViewById(R.id.etNumeroEquipo);
@@ -38,30 +45,71 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnAgregar = findViewById(R.id.btnAgregar);
         Button btnExportar = findViewById(R.id.btnExportar);
+        Button btnVerRegistros = findViewById(R.id.btnVerRegistros);
 
         btnAgregar.setOnClickListener(v -> {
+            String item = etItem.getText().toString().trim();
+            String numeroEquipo = etNumeroEquipo.getText().toString().trim();
+            String componente = etComponente.getText().toString().trim();
+            String sustento = etSustento.getText().toString().trim();
+            String cantidadTexto = etCantidad.getText().toString().trim();
+
+            etItem.setError(null);
+            etNumeroEquipo.setError(null);
+            etComponente.setError(null);
+            etCantidad.setError(null);
+
+            try {
+                Validator.validarItem(item);
+            } catch (IllegalArgumentException e) {
+                etItem.setError(e.getMessage());
+                etItem.requestFocus();
+                return;
+            }
+
+            if (numeroEquipo.isEmpty()) {
+                etNumeroEquipo.setError("Ingrese el número de equipo");
+                etNumeroEquipo.requestFocus();
+                return;
+            }
+
+            try {
+                Validator.validarDescripcion(componente);
+            } catch (IllegalArgumentException e) {
+                etComponente.setError(e.getMessage());
+                etComponente.requestFocus();
+                return;
+            }
+
+            Integer cantidad = null;
+            try {
+                if (!cantidadTexto.isEmpty()) {
+                    cantidad = Validator.parseCantidad(cantidadTexto);
+                }
+            } catch (IllegalArgumentException e) {
+                etCantidad.setError(e.getMessage());
+                etCantidad.requestFocus();
+                return;
+            }
+
             try {
                 Registro r = new Registro(
-                        etItem.getText().toString(),
-                        etNumeroEquipo.getText().toString(),
-                        etComponente.getText().toString(),
-                        etSustento.getText().toString(),
-                        parseIntSafe(etCantidad.getText().toString()),
-                        etMarca.getText().toString(),
-                        etModelo.getText().toString(),
-                        etSerie.getText().toString(),
-                        etAnio.getText().toString(),
-                        etProcedencia.getText().toString(),
-                        etLote.getText().toString(),
-                        etAmbiente.getText().toString(),
-                        etPrecio.getText().toString(),
-                        etObsEquipo.getText().toString(),
-                        etObsFftt.getText().toString()
+                        item, numeroEquipo, componente, sustento, cantidad,
+                        etMarca.getText().toString().trim(),
+                        etModelo.getText().toString().trim(),
+                        etSerie.getText().toString().trim(),
+                        etAnio.getText().toString().trim(),
+                        etProcedencia.getText().toString().trim(),
+                        etLote.getText().toString().trim(),
+                        etAmbiente.getText().toString().trim(),
+                        etPrecio.getText().toString().trim(),
+                        etObsEquipo.getText().toString().trim(),
+                        etObsFftt.getText().toString().trim()
                 );
 
                 repo.add(r);
 
-                Toast.makeText(this, "Registro agregado", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "✅ Registro agregado", Toast.LENGTH_SHORT).show();
 
                 limpiarCampos(
                         etItem, etNumeroEquipo, etComponente, etSustento, etCantidad,
@@ -70,19 +118,19 @@ public class MainActivity extends AppCompatActivity {
                 );
 
             } catch (Exception e) {
-                Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "❌ Error inesperado: " + e.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
 
         btnExportar.setOnClickListener(v -> {
-            List<Registro> data = repo.getAll();
+            List<Registro> datos = repo.getAll();
 
-            if (data.isEmpty()) {
-                Toast.makeText(this, "No hay registros", Toast.LENGTH_SHORT).show();
+            if (datos.isEmpty()) {
+                Toast.makeText(this, "⚠️ No hay registros para exportar", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            String csv = CsvExporter.toCsv(data);
+            String csv = CsvExporter.toCsv(datos);
 
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("text/plain");
@@ -91,19 +139,16 @@ public class MainActivity extends AppCompatActivity {
 
             startActivity(Intent.createChooser(intent, "Compartir CSV"));
         });
-    }
 
-    private Integer parseIntSafe(String s) {
-        try {
-            return s.trim().isEmpty() ? null : Integer.parseInt(s);
-        } catch (Exception e) {
-            return null;
-        }
+        btnVerRegistros.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, RegistroListActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void limpiarCampos(EditText... campos) {
-        for (EditText c : campos) {
-            c.setText("");
+        for (EditText campo : campos) {
+            campo.setText("");
         }
     }
 }

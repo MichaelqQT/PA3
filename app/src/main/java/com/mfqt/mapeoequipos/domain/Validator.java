@@ -1,18 +1,12 @@
 package com.mfqt.mapeoequipos.domain;
 
-import java.util.regex.Pattern;
-
 public class Validator {
-    private Validator() {}
-
-    private static final Pattern ITEM_PATTERN = Pattern.compile("^[A-Z]-\\d+[A-Za-z0-9-]*$");
 
     public static void validarItem(String item) {
         if (item == null || item.trim().isEmpty()) {
-            throw new IllegalArgumentException("El ITEM no puede estar vacío");
+            throw new IllegalArgumentException("El campo ITEM es obligatorio");
         }
-        String up = item.trim().toUpperCase();
-        if (!ITEM_PATTERN.matcher(up).matches()) {
+        if (!item.matches("^[A-Z]-\\d{2,4}$")) {
             throw new IllegalArgumentException("Formato de ITEM inválido (ej: D-99)");
         }
     }
@@ -21,20 +15,23 @@ public class Validator {
         if (descripcion == null || descripcion.trim().isEmpty()) {
             throw new IllegalArgumentException("La descripción no puede estar vacía");
         }
+        if (descripcion.length() < 3) {
+            throw new IllegalArgumentException("La descripción es muy corta");
+        }
     }
 
-    public static Integer parseCantidad(String texto) {
-        if (texto == null) return null;
-        String t = texto.trim();
-        if (t.isEmpty()) return null;
-
-        Integer n;
-        try {
-            n = Integer.parseInt(t);
-        } catch (NumberFormatException e) {
-            throw new NumberFormatException("Cantidad inválida");
+    public static int parseCantidad(String cantidadTexto) {
+        if (cantidadTexto == null || cantidadTexto.trim().isEmpty()) {
+            throw new IllegalArgumentException("La cantidad es obligatoria");
         }
-        if (n <= 0) throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
-        return n;
+        try {
+            int cantidad = Integer.parseInt(cantidadTexto.trim());
+            if (cantidad <= 0) {
+                throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+            }
+            return cantidad;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Cantidad inválida. Debe ser un número entero.");
+        }
     }
 }

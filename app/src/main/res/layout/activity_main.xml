@@ -11,7 +11,13 @@
         android:paddingTop="40dp">
 
         <EditText android:id="@+id/etItem" android:hint="ITEM" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <EditText android:id="@+id/etNumeroEquipo" android:hint="N° Equipo" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/etNumeroEquipo"
+            android:hint="N° Equipo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number" />
         <EditText android:id="@+id/etComponente" android:hint="Componentes / Accesorios / Consumibles" android:layout_width="match_parent" android:layout_height="wrap_content"/>
         <EditText android:id="@+id/etSustento" android:hint="Sustento" android:layout_width="match_parent" android:layout_height="wrap_content"/>
         <EditText android:id="@+id/etCantidad" android:hint="Cantidad" android:inputType="number" android:layout_width="match_parent" android:layout_height="wrap_content"/>
@@ -37,6 +43,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Exportar CSV" />
+
+        <Button
+            android:id="@+id/btnVerRegistros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ver registros" />
 
     </LinearLayout>
 </ScrollView>
